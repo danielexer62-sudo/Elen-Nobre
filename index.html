@@ -494,6 +494,41 @@ body{background:#2a1416}
 
 /* telefone: fonte sem serifa, números alinhados */
 .ct-item:nth-child(2) span.v{font-family:'Inter Tight',system-ui,sans-serif;font-weight:200;-webkit-text-stroke:0;letter-spacing:.03em;font-size:clamp(18px,2vw,28px);font-variant-numeric:lining-nums tabular-nums}
+
+/* ===== Apresentação dos projetos (editorial) ===== */
+#pv .pv-b{padding-inline:0}
+#pv .pv-b>:not(.pv-s){margin-inline:24px}
+#pv .pv-s{--tint:#33281a;position:relative;margin:-32px 0 0;padding:44px 24px 40px;background:var(--tint);transition:background .6s}
+#pv .pv-t{font-size:clamp(45px,8vw,120px);line-height:.98;overflow-wrap:break-word;hyphens:manual}
+#pv .pv-c{font-size:11px;letter-spacing:.32em;color:#E2CEB6;opacity:.9}
+#pv .pv-g{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:28px;padding:28px 0 0;border-top:1px solid rgba(226,206,182,.22)}
+#pv .pv-l{font-size:clamp(21px,1.2vw + 10px,28px);line-height:1.34;max-width:30em;width:auto;padding:0;white-space:normal;text-wrap:pretty}
+#pv .pv-r{display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-content:start;font-family:'Inter Tight',system-ui,sans-serif}
+#pv .pv-r dt{font-size:11px;letter-spacing:.26em;opacity:.62;margin:18px 0 6px}
+#pv .pv-r dt:first-child{margin-top:0}
+#pv .pv-r dd{font-size:15px;line-height:1.5;font-weight:300;opacity:.92;max-width:34em}
+#pv .pv-r dd.sws{display:flex;gap:10px;align-items:center;opacity:1;padding-top:2px}
+#pv .pv-r dd.sws i{display:block;width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+#pv .pv-gal{margin-top:32px}
+@media(min-width:768px){
+#pv .pv-b>:not(.pv-s){margin-inline:var(--px)}
+#pv .pv-s{margin:-40px 0 0;padding:64px var(--px) 56px}
+#pv .pv-g{grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:0 clamp(32px,5vw,88px);margin-top:36px;padding-top:36px}
+#pv .pv-r{grid-template-columns:150px minmax(0,1fr);gap:16px 20px}
+#pv .pv-r dt{margin:3px 0 0}
+#pv .pv-r dd{font-size:16px}
+#pv .pv-r dd.sws{padding-top:0}
+#pv .pv-r dd.sws i{width:24px;height:24px}
+#pv .pv-gal{margin-top:48px}
+}
+@media(min-width:768px) and (max-width:1023px){#pv .pv-r{grid-template-columns:120px minmax(0,1fr)}}
+@keyframes riseS{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#pv .pv-c,#pv .pv-t,#pv .pv-g,#pv .pv-r dt,#pv .pv-r dd{animation:riseS .9s cubic-bezier(.2,.7,.2,1) backwards}
+#pv .pv-g{animation:none}
+#pv .pv-l{animation:riseS .9s cubic-bezier(.2,.7,.2,1) .34s backwards}
+#pv .pv-r{animation:riseS .9s cubic-bezier(.2,.7,.2,1) .46s backwards}
+#pv .pv-r dt,#pv .pv-r dd{animation:none}
+@media(prefers-reduced-motion:reduce){#pv .pv-c,#pv .pv-t,#pv .pv-l,#pv .pv-r{animation:none!important}#pv .pv-s{transition:none}}
 </style></head>
 <body>
 <div id="intro" aria-hidden="true"></div><script>window.mrBl=function(u){return (u||'').replace(/img\/([^"')\s]+\.jpg)/,'img/b/$1')};</script>
@@ -615,25 +650,19 @@ try{if(document.getElementById("intro")){var H=document.documentElement;H.classL
   window.fbSync=function(i){var n=fa[fx^1],o=fa[fx];n.style.backgroundImage=window.mrBl(fu[i]);n.classList.add('on');o.classList.remove('on');fx^=1};
   var BASE='';
   function slug(n){return n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
-  var INFO={
-  'Lar Laranja':{cat:'Espa\u00e7o gourmet',lead:'Estudo de ambientação e materialidade para espaço integrado. O Lar Laranja é um projeto de espaço gourmet.\n\nO ambiente foi concebido para harmonizar o uso de texturas naturais com a praticidade da automação residencial.',rows:[['Ambientes','Cozinha, jantar e estar integrados'],['Materiais','Madeira, pedra natural e palhinha'],['Paleta','Tons terrosos, caramelo e verde-musgo']]},
-  'Pequena Flora':{cat:'Quarto infantil',lead:'Projeto de interiores desenvolvido com estudo de layout, setorização e marcenaria. Planejado para o convívio e crescimento. O projeto utiliza marcenaria multifuncional para transformar um quarto compartilhado em um espaço setorizado de descanso, estudos e lazer, priorizando o bem-estar e a autonomia das crianças.',rows:[['Ambientes','Quarto compartilhado com área de estudos'],['Materiais','Madeira clara, estofados rosa e papel de parede'],['Paleta','Rosa, madeira clara e verde suave']]},
-  'Aroma Airbnb':{cat:'Hospedagem',lead:'O Aroma Airbnb é um projeto de ambientação que busca proporcionar uma experiência acolhedora e sensorial, integrando conforto, funcionalidade e identidade visual para criar um espaço convidativo e memorável.',rows:[['Ambientes','Quarto de hóspedes'],['Materiais','Madeira, tecidos texturizados e pintura em terracota'],['Paleta','Terracota, verde-oliva e vinho']]},
-  'Casulo':{cat:'Apartamento',lead:'Projeto residencial com foco na composição dos ambientes, na escolha de materiais e na criação de espaços que refletem a personalidade da moradora.',rows:[['Ambientes','Quarto, sala, cozinha, banheiro e cantinho do gato'],['Materiais','Nogueira natural, palhinha, quartzito Taj Mahal, papel de parede floral e tecido texturizado'],['Paleta','Pêssego, nude, terracota, nogueira e verde']]}};
   var names=[];titles.forEach(function(m){if(names.indexOf(m)<0)names.push(m)});
   var EXTRA={'Flor Dor':{imgs:["img/3fb072fdf9.jpg", "img/b95edb11d6.jpg", "img/4d37355bf6.jpg", "img/97a6e99309.jpg"]}};
-  INFO['Flor Dor']={cat:'Lavabo',lead:'Estudo conceitual de um lavabo inspirado na exuberância floral e na sofisticação dos materiais naturais.\n\nA proposta combina papel de parede botânico, tons profundos, pedras escuras e detalhes dourados, criando uma atmosfera sensorial, elegante e marcante, na qual a natureza se expressa por meio de texturas, cores e formas orgânicas.',rows:[['Ambientes','Lavabo com bancada suspensa e espelho org\u00e2nico'],['Materiais','Papel de parede, pedra escura, madeira e metais dourados'],['Paleta','Bord\u00f4, marrom e dourado']]};
   var MORE={'Casulo':[{k:"ls",s:"img/21c1e483d5.jpg",t:null,r:null},{k:"h",s:"img/53cea9c1f7.jpg",t:"Sala",r:null},{k:"h",s:"img/9f64c7259a.jpg",t:null,r:null},{k:"h",s:"img/02abd6b1ba.jpg",t:"Cozinha",r:null},{k:"h",s:"img/7f7a563aa3.jpg",t:null,r:null},{k:"p",s:"img/5f524f3dce.jpg",t:"Área de serviço / Cozinha",r:null},{k:"p",s:"img/d566446d6a.jpg",t:null,r:null},{k:"p",s:"img/f8d210218f.jpg",t:"Banheiro",r:null},{k:"p",s:"img/78efd151ee.jpg",t:null,r:null},{k:"w",s:"img/5a02ef87fa.jpg",t:null,r:null},{k:"pl",s:"img/e34df3e12a.jpg",t:"Plantas",r:"2000/1268"},{k:"pl",s:"img/99c242426f.jpg",t:null,r:"2000/1271"}]};
   var MORELBL={'Casulo':'Quarto'};
   MORE['Pequena Flora']=[{k:"pl",s:"img/d4d85cefc7.jpg",t:"Detalhamento técnico",r:"2200/1508"},{k:"pl",s:"img/2010df2e4c.jpg",t:null,r:"2200/1682"},{k:"pl",s:"img/9b2ddf8d8d.jpg",t:null,r:"2200/1091"},{k:"pl",s:"img/d0787eb10d.jpg",t:null,r:"2200/1456"},{k:"pl",s:"img/c0afaa1b5f.jpg",t:null,r:"2200/1118"}];
   MORE['Rota']=[{k:"h",s:"img/04c88844fc.jpg",t:"Quarto",r:null},{k:"h",s:"img/76cf4b45df.jpg",t:null,r:null},{k:"h",s:"img/ce20fb1121.jpg",t:null,r:null},{k:"h",s:"img/f30fb2fedc.jpg",t:null,r:null},{k:"h",s:"img/c0a7989f9a.jpg",t:null,r:null},{k:"h",s:"img/1081b97603.jpg",t:null,r:null},{k:"h",s:"img/731fc6ccfd.jpg",t:"Detalhes de marcenaria",r:null},{k:"h",s:"img/c8ff6ff70b.jpg",t:null,r:null},{k:"h",s:"img/c92c8ef12c.jpg",t:null,r:null},{k:"h",s:"img/117dd3285e.jpg",t:null,r:null},{k:"h",s:"img/b6b0970139.jpg",t:null,r:null},{k:"h",s:"img/1a914a2f95.jpg",t:null,r:null},{k:"pl",s:"img/4d1793ddd9.jpg",t:"Detalhamento técnico",r:"1800/1321"},{k:"pl",s:"img/d0958971d1.jpg",t:null,r:"1800/1259"},{k:"pl",s:"img/77c6c158f8.jpg",t:null,r:"1800/1041"},{k:"pl",s:"img/7298189678.jpg",t:null,r:"1800/1068"},{k:"pl",s:"img/126570931e.jpg",t:null,r:"1800/1314"}];
-  INFO['Rota']={cat:'Quarto',lead:'Projeto de quarto que reúne roupeiro, bancada de estudos e vitrine de perfumes em uma única composição de marcenaria.\n\nPortas de correr com espelho escondem o espaço de trabalho, enquanto a sapateira com rodízios e os compartimentos de fundo falso ampliam o armazenamento sem poluir o visual do ambiente.',rows:[['Ambientes','Quarto com roupeiro, bancada de estudos e vitrine de perfumes'],['Materiais','MDF branco, MDF azul petróleo, painel ripado, espelho e puxadores em aço'],['Paleta','Branco, azul petróleo e areia']]};
+  var INFO={"Lar Laranja": {"cat": "Espaço gourmet", "lead": "Texturas naturais e automação residencial convivem em um espaço gourmet onde cozinha, jantar e estar se integram, em tons terrosos que tornam o encontro mais acolhedor.", "tint": "#33281a", "rows": [["Tipologia", "Espaço gourmet"], ["Ambientes", "Cozinha, jantar e estar integrados"], ["Materialidade", "Madeira, pedra natural e palhinha"], ["Paleta cromática", ["#3a210c", "#555e23", "#89481d", "#8d5f39", "#e5decc"]]]}, "Pequena Flora": {"cat": "Quarto infantil", "lead": "Delicadeza e funcionalidade em um quarto compartilhado, onde descanso, aprendizado e brincadeiras coexistem em um ambiente pensado para acompanhar as descobertas da infância.", "tint": "#3d2c2a", "rows": [["Tipologia", "Quarto infantil"], ["Ambientes", "Quarto compartilhado com área de estudos"], ["Materialidade", "Madeira clara, estofados rosa, papel de parede e marcenaria multifuncional"], ["Paleta cromática", ["#966757", "#877054", "#b58758", "#b3877a", "#e8e6e4"]]]}, "Aroma Airbnb": {"cat": "Hospedagem", "lead": "Terracota, tecidos texturizados e madeira compõem um quarto de hóspedes feito para ser sentido, onde conforto, funcionalidade e identidade visual transformam a estadia em memória.", "tint": "#3a2320", "rows": [["Tipologia", "Hospedagem"], ["Ambientes", "Quarto de hóspedes"], ["Materialidade", "Madeira, tecidos texturizados e pintura terracota"], ["Paleta cromática", ["#4a3c23", "#702e2d", "#733624", "#7c4e2e", "#9d816c"]]]}, "Casulo": {"cat": "Apartamento", "lead": "Um apartamento desenhado à imagem de quem o habita: ambientes e materiais escolhidos com cuidado para refletir a personalidade da moradora, sem esquecer o cantinho do gato.", "tint": "#34261c", "rows": [["Tipologia", "Apartamento"], ["Ambientes", "Quarto, sala, cozinha, banheiro e cantinho do gato"], ["Materialidade", "Nogueira natural, palhinha, quartzito Taj Mahal, papel de parede floral e tecido texturizado"], ["Paleta cromática", ["#44220b", "#323b2a", "#8e4a23", "#c78c6a", "#e5dbd0"]]]}, "Flor Dor": {"cat": "Lavabo", "lead": "A natureza em escala íntima: um lavabo de tons profundos em que papel de parede botânico, pedra escura e detalhes dourados criam uma atmosfera sensorial, elegante e marcante.", "tint": "#2d1b1e", "rows": [["Tipologia", "Lavabo – estudo conceitual"], ["Ambientes", "Lavabo com bancada suspensa e espelho orgânico"], ["Materialidade", "Papel de parede botânico, pedra escura, madeira e metais dourados"], ["Paleta cromática", ["#2f221b", "#5e2026", "#a6525b", "#8d694d", "#c19848"]]]}, "Rota": {"cat": "Quarto", "lead": "Roupeiro, bancada de estudos e vitrine de perfumes reunidos em uma só composição de marcenaria, que esconde o que é prático e deixa à mostra apenas o essencial.", "tint": "#1d2630", "rows": [["Tipologia", "Quarto"], ["Ambientes", "Roupeiro, bancada de estudos e vitrine de perfumes"], ["Materialidade", "MDF branco e azul petróleo, painel ripado, espelho e puxadores em aço"], ["Paleta cromática", ["#0c141d", "#3e3935", "#ad9782", "#d7c0a8", "#e9e5e0"]]]}};
   var allNames=names.concat(Object.keys(EXTRA)).concat(['Rota']);
   var LOGO=new URL('img/mono_beige.png',location.href).href;
   var ver=document.querySelector('.ver');
   window.verSync=function(i){ver.href='#'+slug(titles[i]);ver.removeAttribute('target');ver.removeAttribute('rel')};
   var pv=document.createElement('div');pv.id='pv';pv.hidden=true;pv.setAttribute('role','dialog');pv.setAttribute('aria-modal','true');
-  pv.innerHTML='<div class="pv-bg" aria-hidden="true"><div class="fb"></div><div class="fb"></div></div><div class="pv-h"><a href="#" id="pv-x">← Página principal</a><span><img class="pv-logo" alt="Elen Nobre" src="'+LOGO+'"></span></div><div class="pv-b"><p class="pv-c"></p><h2 class="pv-t"></h2><div class="pv-g"><p class="pv-l"></p><dl class="pv-r"></dl></div><div class="pv-gal"></div></div>';
+  pv.innerHTML='<div class="pv-bg" aria-hidden="true"><div class="fb"></div><div class="fb"></div></div><div class="pv-h"><a href="#" id="pv-x">← Página principal</a><span><img class="pv-logo" alt="Elen Nobre" src="'+LOGO+'"></span></div><div class="pv-b"><section class="pv-s"><p class="pv-c"></p><h2 class="pv-t"></h2><div class="pv-g"><p class="pv-l"></p><dl class="pv-r"></dl></div></section><div class="pv-gal"></div></div>';
   document.body.appendChild(pv);
   var fromPub=false;
   function q(c){return pv.querySelector(c)}
@@ -643,9 +672,9 @@ try{if(document.getElementById("intro")){var H=document.documentElement;H.classL
     if(!n)allNames.forEach(function(m){if(slug(m)===k)n=m});
     if(!n&&k==='sobre'){openAbout();return}if(!n&&k==='publicacoes'){openPub();return}if(!n||!INFO[n]){closePv();return}
     var f=INFO[n];document.title=n+' – Elen Nobre';
-    q('#pv-x').textContent=fromPub?'\u2190 Projetos':'\u2190 P\u00e1gina principal';q('.pv-c').textContent=f.cat;q('.pv-t').textContent=n;q('.pv-l').textContent=f.lead;
+    q('#pv-x').textContent=fromPub?'\u2190 Projetos':'\u2190 P\u00e1gina principal';q('.pv-c').textContent=f.cat;q('.pv-t').textContent=n;q('.pv-l').textContent=f.lead;q('.pv-s').style.setProperty('--tint',f.tint);
     var dl=q('.pv-r');dl.innerHTML='';
-    f.rows.forEach(function(r){var a=document.createElement('dt'),b=document.createElement('dd');a.textContent=r[0];b.textContent=r[1];dl.appendChild(a);dl.appendChild(b)});
+    f.rows.forEach(function(r){var a=document.createElement('dt'),b=document.createElement('dd');a.textContent=r[0];if(Array.isArray(r[1])){b.className='sws';b.setAttribute('role','img');b.setAttribute('aria-label','Cores extra\u00eddas das imagens do projeto');r[1].forEach(function(c){var i=document.createElement('i');i.style.background=c;b.appendChild(i)})}else b.textContent=r[1];dl.appendChild(a);dl.appendChild(b)});
     var g=q('.pv-gal');g.innerHTML='';g.className='pv-gal'+(EXTRA[n]?' fx':'');
     if(EXTRA[n]){EXTRA[n].imgs.forEach(function(src,ix){var d=document.createElement('div');d.className='pv-i p';d.setAttribute('role','img');d.setAttribute('aria-label',n+' \u2013 foto '+(ix+1));d.style.backgroundImage='url("'+src+'")';g.appendChild(d)})}
     else titles.forEach(function(m,i){if(m!==n)return;var d=document.createElement('div');d.className='pv-i'+(slides[i].classList.contains('port')?' p':'');d.setAttribute('role','img');d.setAttribute('aria-label',slides[i].getAttribute('aria-label')||n);d.style.backgroundImage=fu[i];g.appendChild(d)});
