@@ -204,9 +204,13 @@ footer{padding:72px var(--px)}
 .hero .slide{transform:scale(1.02) translateX(1.5%);transition:opacity 1s,transform 0s linear 1s}
 .hero .slide.on{transform:scale(1.07) translateX(0);transition:opacity 1s,transform 8s cubic-bezier(.25,.6,.3,1)}
 .ed-on .hero .slide,.ed-on .hero .slide.on{transform:none;transition:opacity 1s}
-.pb-i{position:relative;overflow:hidden}
-.pb-i::before{content:'';position:absolute;inset:0;background:inherit;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.pb-c:hover .pb-i::before{transform:scale(1.06)}
+.pb-i{position:relative;overflow:hidden;cursor:pointer}
+.pb-i::before{content:'';position:absolute;inset:0;background:inherit;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pb-a{display:block;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.pb-i::after{content:'\2197';position:absolute;top:16px;right:20px;z-index:2;font-size:22px;line-height:1;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35);opacity:0;transform:translate(-4px,4px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+.pb-a:focus-visible{outline:1px solid #E2CEB6;outline-offset:6px}
+.pb-a:focus-visible .pb-i::before{transform:scale(1.03)}.pb-a:focus-visible .pb-i::after{opacity:1;transform:none}
+@media(hover:hover){.pb-a:hover .pb-i::before{transform:scale(1.03)}.pb-a:hover .pb-i::after{opacity:1;transform:none}}
 .ed-on .pb-c:hover .pb-i::before{transform:none}
 }
 #title.tin{animation:titleIn 1s cubic-bezier(.2,.7,.2,1) both}
@@ -666,7 +670,7 @@ try{if(document.getElementById("intro")){var H=document.documentElement;H.classL
   document.body.appendChild(pv);
   var fromPub=false;
   function q(c){return pv.querySelector(c)}
-  function closePv(){fromPub=false;window.mrPv=null;window.mrAbout=false;window.mrPub=false;pb.hidden=true;ab.hidden=true;pv.hidden=true;document.body.style.overflow='';document.title='Elen Nobre'}
+  function closePv(){fromPub=false;pbKeep=0;window.mrPv=null;window.mrAbout=false;window.mrPub=false;pb.hidden=true;ab.hidden=true;pv.hidden=true;document.body.style.overflow='';document.title='Elen Nobre'}
   function route(n0){
     var k=(location.hash||'').slice(1),n=typeof n0==='string'?n0:null;
     if(!n)allNames.forEach(function(m){if(slug(m)===k)n=m});
@@ -728,16 +732,17 @@ try{if(document.getElementById("intro")){var H=document.documentElement;H.classL
     ab.hidden=false;ab.scrollTop=0;document.body.style.overflow='hidden';
   }
   var pb=document.createElement('div');pb.id='pb';pb.hidden=true;pb.setAttribute('role','dialog');pb.setAttribute('aria-modal','true');document.body.appendChild(pb);
+  var pbKeep=0;
   function openPub(){
-    fromPub=false;var cards='',st=pb.hidden?0:pb.scrollTop;
+    fromPub=false;var cards='',st=pb.hidden?pbKeep:pb.scrollTop;pbKeep=0;
     allNames.forEach(function(nm){
       var idx=titles.indexOf(nm),cnt=(EXTRA[nm]?EXTRA[nm].imgs.length:titles.filter(function(t){return t===nm}).length)+(MORE[nm]?MORE[nm].filter(function(o){return o.k!=='pl'}).length:0),ct=(INFO[nm]&&INFO[nm].cat)||'Projeto';
-      cards+='<article class="pb-c"><div class="pb-i" role="img" aria-label="'+nm+'" data-i="'+idx+'" data-x="'+(EXTRA[nm]?nm:'')+'"></div><p class="pb-m">'+ct+' \u00b7 '+cnt+' fotos</p><h3 class="pb-t">'+nm+'</h3><a class="pb-l" href="#'+slug(nm)+'" data-p="'+nm+'">Ver projeto</a></article>';
+      cards+='<article class="pb-c"><a class="pb-a" href="#'+slug(nm)+'" data-p="'+nm+'"><div class="pb-i" aria-hidden="true" data-i="'+idx+'" data-x="'+(EXTRA[nm]?nm:'')+'" data-n="'+nm+'"></div><p class="pb-m">'+ct+' \u00b7 '+cnt+' fotos</p><h3 class="pb-t">'+nm+'</h3></a></article>';
     });
     pb.innerHTML='<div class="ab-bg" aria-hidden="true"></div><div class="pv-h"><a href="#" id="pb-x">\u2190 P\u00e1gina principal</a><span><img class="pv-logo" alt="Elen Nobre" src="'+LOGO+'"></span></div><div class="pb-b"><p class="pv-c">Portfólio</p><h2 class="pv-t">Projetos</h2><p class="pb-intro">Uma curadoria de projetos autorais, onde cada detalhe \u00e9 pensado para traduzir eleg\u00e2ncia, conforto e identidade.</p><div class="pb-g">'+cards+'</div></div>';
-    Array.prototype.forEach.call(pb.querySelectorAll('.pb-i'),function(d){var x=d.getAttribute('data-x');if(x&&EXTRA[x]){d.style.backgroundImage='url("'+EXTRA[x].imgs[0]+'")';d.style.backgroundPosition='center 60%';return}var u=fu[+d.getAttribute('data-i')];if(!u){var pn=d.getAttribute('aria-label');if(MORE[pn]&&MORE[pn][0])u='url("'+MORE[pn][0].s+'")'}if(u)d.style.backgroundImage=u});
+    Array.prototype.forEach.call(pb.querySelectorAll('.pb-i'),function(d){var x=d.getAttribute('data-x');if(x&&EXTRA[x]){d.style.backgroundImage='url("'+EXTRA[x].imgs[0]+'")';d.style.backgroundPosition='center 60%';return}var u=fu[+d.getAttribute('data-i')];if(!u){var pn=d.getAttribute('data-n');if(MORE[pn]&&MORE[pn][0])u='url("'+MORE[pn][0].s+'")'}if(u)d.style.backgroundImage=u});
     pb.querySelector('#pb-x').onclick=function(e){e.preventDefault();closePv();try{if(location.hash)history.pushState(null,'',location.pathname+location.search)}catch(x){}};
-    Array.prototype.forEach.call(pb.querySelectorAll('.pb-l'),function(a){a.onclick=function(e){if(window.mrEditing)return;e.preventDefault();var nm=a.getAttribute('data-p');fromPub=true;route(nm);try{history.pushState(null,'','#'+slug(nm))}catch(x){}}});
+    Array.prototype.forEach.call(pb.querySelectorAll('.pb-a'),function(a){a.onclick=function(e){if(window.mrEditing||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();var nm=a.getAttribute('data-p');pbKeep=pb.scrollTop;fromPub=true;route(nm);try{history.pushState(null,'','#'+slug(nm))}catch(x){}}});
     pv.hidden=true;ab.hidden=true;window.mrAbout=false;window.mrPub=true;window.mrName=null;window.mrPv='publicacoes';document.title='Projetos';
     if(window.mrApplyPv)window.mrApplyPv('publicacoes');
     pb.hidden=false;pb.scrollTop=st;document.body.style.overflow='hidden';
