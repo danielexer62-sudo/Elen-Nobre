@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://elbre.com.br/"><link rel="canonical" href="https://elbre.com.br/">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Elen Nobre | Arquitetura e Design de Interiores"><meta name="twitter:description" content="Arquitetura e design de interiores em Belo Horizonte, Minas Gerais. Conheça os projetos de Elen Nobre."><meta name="twitter:image" content="https://elbre.com.br/og-image-v3.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Elen Nobre","description":"Arquitetura e design de interiores em Belo Horizonte, Minas Gerais. Conheça os projetos de Elen Nobre.","areaServed":"Belo Horizonte, MG","address":{"@type":"PostalAddress","addressLocality":"Belo Horizonte","addressRegion":"MG","addressCountry":"BR"}}</script>
-<link rel="preload" as="image" href="img/logo_elbre.png"><link rel="preload" as="image" href="img/logo_interiores.png">
+<link rel="preload" as="image" href="img/logo_elbre.png"><link rel="preload" as="image" href="img/logo_elbre_t.png"><link rel="preload" as="image" href="img/logo_interiores.png">
 <link rel="preload" as="image" href="img/19d693ac92.jpg">
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&display=swap">
@@ -340,8 +340,8 @@ header nav ul{align-items:flex-end;text-align:right}
 #intro .lg{width:min(360px,68vw);display:flex;flex-direction:column;align-items:center;gap:2.7%}
 #intro .lg img{display:block;width:100%;height:auto;opacity:0;transform:translateY(16px);clip-path:inset(0 0 100% 0);animation:none}
 #intro .lg img.b{width:72.2%}
-#intro.go .lg img.a{animation:lxin 1s .1s cubic-bezier(.2,.7,.2,1) forwards}
-#intro.go .lg img.b{animation:lxin 1s .8s cubic-bezier(.2,.7,.2,1) forwards}
+#intro .lg canvas.a{display:block;width:100%;height:auto}
+#intro.go .lg img.b{animation:lxin 1s 2.2s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes lxin{to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
 .hero{--lxs:'Cormorant Garamond','Cormorant',Georgia,'Times New Roman',serif}
 .hero .shade{background:linear-gradient(180deg,rgba(42,20,22,.55),rgba(42,20,22,.1) 40%,rgba(42,20,22,.78))}
@@ -808,12 +808,30 @@ try{if(document.getElementById("intro")){var H=document.documentElement;H.classL
 </script>
 <script>
 (function(){var i=document.getElementById('intro');if(!i)return;
-i.innerHTML='<div class="lg"><img class="a" alt="" aria-hidden="true" src="img/logo_elbre.png"><img class="b" alt="" aria-hidden="true" src="img/logo_interiores.png"></div>';
-var imgs=[].slice.call(i.querySelectorAll('img')),done=0,n=0;
+i.innerHTML='<div class="lg"><img class="a" alt="" aria-hidden="true" src="img/logo_elbre.png"><img class="b" alt="" aria-hidden="true" src="img/logo_interiores.png"><img class="t" alt="" aria-hidden="true" src="img/logo_elbre_t.png" hidden></div>';
+var A=i.querySelector('img.a'),B=i.querySelector('img.b'),TM=i.querySelector('img.t'),done=0,n=0,WRITE=2300;
 function out(){if(done)return;done=1;i.classList.add('out');window.mrIntroOutDone=1;try{window.dispatchEvent(new Event('mr-intro-out'))}catch(e){}setTimeout(function(){if(i.parentNode)i.remove()},800)}
-function chk(){if(++n===imgs.length&&!done){i.classList.add('go');setTimeout(out,2000)}}
-imgs.forEach(function(im){if(im.complete&&im.naturalWidth)chk();else{im.addEventListener('load',chk,{once:true});im.addEventListener('error',chk,{once:true})}});
-setTimeout(function(){if(!done)out()},6000);
+function ready(im){return im.complete&&im.naturalWidth}
+function write(){
+  /* efeito de assinatura: a palavra Elbre e escrita traco a traco */
+  try{
+    var w=800,h=Math.round(w*A.naturalHeight/A.naturalWidth),c=document.createElement('canvas');c.width=w;c.height=h;c.className='a';c.setAttribute('aria-hidden','true');
+    var x=c.getContext('2d'),t=document.createElement('canvas');t.width=w;t.height=h;var tx=t.getContext('2d');
+    x.drawImage(A,0,0,w,h);var src=x.getImageData(0,0,w,h),al=new Uint8Array(w*h);
+    for(var k=0;k<w*h;k++)al[k]=src.data[k*4+3];
+    tx.drawImage(TM,0,0,w,h);var tm=tx.getImageData(0,0,w,h).data;
+    var out=x.createImageData(w,h),od=out.data;for(k=0;k<w*h;k++){od[k*4]=src.data[k*4];od[k*4+1]=src.data[k*4+1];od[k*4+2]=src.data[k*4+2]}
+    x.clearRect(0,0,w,h);A.parentNode.replaceChild(c,A);c.style.opacity=1;c.style.clipPath='none';c.style.transform='none';
+    var t0=null,soft=.03;
+    function frame(ts){if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/WRITE),T=p*(1+soft);
+      for(var k=0;k<w*h;k++){var a=al[k];if(!a){od[k*4+3]=0;continue}var v=(T-tm[k*4]/255)/soft;od[k*4+3]=v<=0?0:(v>=1?a:a*v)}
+      x.putImageData(out,0,0);if(p<1)requestAnimationFrame(frame)}
+    requestAnimationFrame(frame);
+  }catch(e){A.style.cssText='opacity:1;transform:none;clip-path:none'}
+}
+function chk(){if(++n===3&&!done){i.classList.add('go');if(ready(A)&&ready(TM))write();else A.style.cssText='opacity:1;transform:none;clip-path:none';setTimeout(out,WRITE+1900)}}
+[A,B,TM].forEach(function(im){if(ready(im))chk();else{im.addEventListener('load',chk,{once:true});im.addEventListener('error',chk,{once:true})}});
+setTimeout(function(){if(!done)out()},8000);
 i.addEventListener('click',function(){done=1;window.mrIntroOutDone=1;try{window.dispatchEvent(new Event('mr-intro-out'))}catch(e){}i.remove()})})();
 </script>
 <script>
